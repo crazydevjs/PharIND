@@ -1,0 +1,60 @@
+import { FORM_LABELS, PRODUCTS, SEGMENTS } from "@/content/products";
+import { REGIONS } from "@/content/presence";
+import { NAV } from "@/content/site";
+
+/**
+ * Every line that can appear after the page has loaded: the next product in the display, menus, the enquiry form,
+ * its error messages. translate.ts needs them up front. If you add or reword such a line, add it here too.
+ */
+export const LATE_PHRASES = [
+  ...PRODUCTS.flatMap((p) => [p.need, p.contains]),
+  ...Object.values(SEGMENTS).map((s) => s.label),
+  ...REGIONS.flatMap((r) => r.countries.map((c) => c.name)),
+  ...NAV.map((n) => n.label),
+  ...PRODUCTS.flatMap((p) => p.packs.flatMap((x) => [x.label, x.size, x.per ?? "", ...x.contains])),
+  ...Object.values(FORM_LABELS),
+  "All products",
+  "Our products",
+  "View all products",
+  "Therapeutic segments",
+  "Partner with us",
+  "Language",
+  // catalogue
+  "All dosage forms",
+  "Pictures",
+  "Table",
+  "Pack",
+  "Composition",
+  "Dosage form",
+  "Pack size",
+  "For",
+  "product",
+  "products",
+  "pack",
+  "packs",
+  "No product matches both choices.",
+  "Show all products",
+  // forms
+  "Send an enquiry",
+  "Or reach us at",
+  "Name",
+  "Email",
+  "Mobile",
+  "Country of operation",
+  "Product category",
+  "Any category",
+  "Product",
+  "Not decided yet",
+  "Message",
+  "Send enquiry",
+  "Sending",
+  "Send another enquiry",
+  "Enter your name.",
+  "Enter an email address we can reply to, like name@company.com.",
+  "Enter your mobile number with the country code.",
+  "Enter the country you work in.",
+  "Write a short message so we know how to help.",
+  "Thank you for your enquiry. We will contact you shortly.",
+  "Your email app should now be open with everything filled in. Press send there and it reaches us at",
+  "Your message was not sent. Check your connection and try again, or write to",
+];
