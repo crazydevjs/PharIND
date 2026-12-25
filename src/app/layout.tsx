@@ -11,8 +11,12 @@ import "./globals.css";
 const commissioner = Commissioner({ subsets: ["latin"], axes: ["FLAR"], variable: "--font-commissioner", display: "swap" });
 const mukta = Mukta({ subsets: ["devanagari"], weight: ["400", "500"], variable: "--font-deva", display: "swap", preload: false });
 
+/** Where this copy of the site is served, so that shared links find their picture. Vercel gives its own address while building. */
+const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const origin = vercel && process.env.NEXT_PUBLIC_LIVE !== "1" ? `https://${vercel}` : "https://pharind.in";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pharind.in"),
+  metadataBase: new URL(origin),
   title: { default: "PharInd Pharmaceuticals, Mumbai", template: "%s | PharInd" },
   description: COMPANY.about,
   openGraph: { siteName: SITE.name, type: "website", locale: "en", images: ["/share.jpg"] },

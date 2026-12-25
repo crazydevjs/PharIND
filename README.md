@@ -42,7 +42,7 @@ Lines that appear only after the page has loaded, such as form errors, are also 
 2. **Forms.** They currently open the visitor's own email app with everything filled in, addressed to info@pharind.in. To send without an email app, set `NEXT_PUBLIC_FORM_ENDPOINT` to an address that accepts a JSON POST (a form service or a small script on the server) and build again.
 3. **Search engines.** The sample tells Google not to list it. Build with `NEXT_PUBLIC_LIVE=1` to remove that and to announce the sitemap.
 4. **Hosting.** Upload the contents of `out`. Any host works.
-   - Old addresses such as `/about-us.php` lead to the new pages through `_redirects` on Netlify and Cloudflare Pages, and through `web.config` on the current Windows (IIS) server. IIS needs its URL Rewrite module for this.
+   - Old addresses such as `/about-us.php` lead to the new pages through `vercel.json` on Vercel, `_redirects` on Netlify and Cloudflare Pages, and `web.config` on the current Windows (IIS) server. IIS needs its URL Rewrite module for this.
 
 Settings go in a file named `.env.local`:
 
