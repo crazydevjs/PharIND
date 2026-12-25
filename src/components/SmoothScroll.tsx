@@ -21,6 +21,7 @@ export function scrollToY(y: number) {
 export function SmoothScroll() {
   const pathname = usePathname();
   const viaHistory = useRef(false);
+  const shown = useRef(pathname);
 
   useEffect(() => {
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -37,12 +38,14 @@ export function SmoothScroll() {
     };
   }, []);
 
-  // New page: start at the top. Back and forward keep the position the browser restores.
+  // New page: start at the top. Back and forward keep the position the browser restores, and so does the first
+  // page: on a slow connection people are already scrolling by the time this runs.
   useLayoutEffect(() => {
-    if (!viaHistory.current && !location.hash) {
+    if (shown.current !== pathname && !viaHistory.current && !location.hash) {
       if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
     }
+    shown.current = pathname;
     viaHistory.current = false;
   }, [pathname]);
 
